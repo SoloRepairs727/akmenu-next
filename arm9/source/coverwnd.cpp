@@ -263,7 +263,7 @@ void cCoverWnd::clear() {
 
 bool cCoverWnd::isSupportedRom(const std::string& selectedPath, DSRomInfo& romInfo) const {
     if (selectedPath.empty() || selectedPath[selectedPath.size() - 1] == '/') return false;
-    if (hasExtension(selectedPath, ".nes")) return true;
+    if (hasExtension(selectedPath, ".nes") ||     hasExtension(selectedPath, ".gen")) return true;
     if (isGbaRomExtension(selectedPath)) return romInfo.isGbaRom();
     return isDsRomExtension(selectedPath) && romInfo.isDSRom();
 }
@@ -283,7 +283,7 @@ bool cCoverWnd::tryLoad(const std::string& filename, std::vector<u16>& pixels, u
 
 bool cCoverWnd::loadCover(const std::string& selectedPath, DSRomInfo& romInfo,
                           std::vector<u16>& pixels, u16& width, u16& height) const {
-    if (hasExtension(selectedPath, ".nes")) {
+    if (hasExtension(selectedPath, ".nes") ||     hasExtension(selectedPath, ".gen")) {
         size_t slash = selectedPath.find_last_of("/\\");
         std::string basename = selectedPath.substr(slash == std::string::npos ? 0 : slash + 1);
         basename.erase(basename.size() - 4);
